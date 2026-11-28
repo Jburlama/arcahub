@@ -1,15 +1,15 @@
-import { FlaskConical } from "lucide-react";
+import { ThinkerLogo } from "./thinker-logo";
 import { cn } from "@/lib/utils";
 
 export function Brand({ className }: { className?: string }) {
   return (
     <div className={cn("flex items-center gap-3", className)}>
-      <div className="brand-gradient-bg flex size-10 items-center justify-center rounded-2xl text-white shadow-md shadow-purple-500/20">
-        <FlaskConical className="size-5" />
+      <div className="flex items-center justify-center rounded-2xl border border-slate-200/80 bg-gradient-to-tr from-sky-500/10 via-purple-500/10 to-pink-500/10 p-1 shadow-sm dark:border-slate-800">
+        <ThinkerLogo className="size-9" />
       </div>
-      <div className="flex flex-col leading-none">
+      <div className="flex flex-col items-start text-left leading-none">
         <span className="brand-gradient-text text-2xl font-black tracking-tight lowercase">
-          arcahub
+          thinker
         </span>
         <span className="mt-0.5 text-[10px] font-medium text-slate-500 dark:text-slate-400">
           plataforma de iniciativas científicas

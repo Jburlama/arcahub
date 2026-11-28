@@ -7,7 +7,7 @@ import { ArrowUp, Bookmark, ChevronUp, Heart, MapPin, Users, X } from "lucide-re
 import type { Compatibility } from "@/lib/compat";
 import { areaStyle } from "@/lib/format";
 import { useAppState } from "@/lib/store";
-import type { Project } from "@/lib/types";
+import { PUBLISHER_KIND_LABEL, type Project } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { CompatBadge } from "./compat-badge";
 
@@ -29,15 +29,15 @@ const chip =
 export function ProjectFace({
   project,
   compat,
-  onOpenDetail,
   badge,
+  hideDetailOnDesktop = false,
 }: {
   project: Project;
   compat: Compatibility;
   /** Optional status chip shown over the banner (e.g. application status). */
   badge?: React.ReactNode;
-  /** When set, the footer becomes a button that opens the full detail. */
-  onOpenDetail?: () => void;
+  /** Hide the "see requirements" affordance on large screens, where a side panel already shows it. */
+  hideDetailOnDesktop?: boolean;
 }) {
   const { publishers } = useAppState();
   const publisher = publishers.find((p) => p.id === project.publisherId);
@@ -79,7 +79,12 @@ export function ProjectFace({
           <CompatBadge percent={compat.percent} className="bg-emerald-500/90 text-white backdrop-blur-md dark:text-white" />
         </div>
         {badge && <div className="absolute bottom-8 left-4">{badge}</div>}
-        <div className="absolute right-4 bottom-8 flex size-10 items-center justify-center rounded-full border border-white/40 bg-white/20 text-white shadow-lg backdrop-blur-md">
+        <div
+          className={cn(
+            "absolute right-4 bottom-8 flex size-10 items-center justify-center rounded-full border border-white/40 bg-white/20 text-white shadow-lg backdrop-blur-md",
+            hideDetailOnDesktop && "lg:hidden",
+          )}
+        >
           <ArrowUp className="size-4" />
         </div>
       </div>
@@ -90,7 +95,7 @@ export function ProjectFace({
             {project.title}
           </h2>
           <p className="mt-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-            {publisher?.name} · {publisher?.kind === "professor" ? "Professor" : "Empresa"}
+            {publisher?.name} · {publisher && PUBLISHER_KIND_LABEL[publisher.kind]}
           </p>
           <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
             {project.description}
@@ -106,21 +111,15 @@ export function ProjectFace({
             </span>
           </div>
         </div>
-        {onOpenDetail ? (
-          <button
-            type="button"
-            onClick={onOpenDetail}
-            className="flex items-center justify-center gap-1.5 rounded-xl pt-1 text-[11px] font-semibold text-slate-500 transition-colors hover:text-sky-500 dark:text-slate-400"
-          >
-            <span>Toque para ver os requisitos</span>
-            <ChevronUp className="size-3 animate-bounce text-sky-500" />
-          </button>
-        ) : (
-          <div className="flex items-center justify-center gap-1.5 pt-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-            <span>Toque para ver os requisitos</span>
-            <ChevronUp className="size-3 text-sky-500" />
-          </div>
-        )}
+        <div
+          className={cn(
+            "flex items-center justify-center gap-1.5 pt-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400",
+            hideDetailOnDesktop && "lg:hidden",
+          )}
+        >
+          <span>Toque para ver os requisitos</span>
+          <ChevronUp className="size-3 animate-bounce text-sky-500" />
+        </div>
       </div>
     </div>
   );
@@ -147,6 +146,7 @@ export function SwipeCard({
   const saveOpacity = useTransform(y, [-THRESHOLD, -20], [1, 0]);
   // A drag ends with a click on the element; ignore that click.
   const dragged = useRef(false);
+  const start = useRef({ x: 0, y: 0 });
 
   function handleDragEnd(_: unknown, info: PanInfo) {
     const { x: dx, y: dy } = info.offset;
@@ -157,17 +157,23 @@ export function SwipeCard({
 
   return (
     <motion.div
-      className="absolute inset-0 cursor-grab touch-none overflow-hidden rounded-[32px] border border-slate-200/90 bg-card shadow-[0_20px_50px_-15px_rgba(0,0,0,0.12)] active:cursor-grabbing dark:border-slate-800 dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)]"
+      className="absolute inset-0 cursor-pointer touch-none overflow-hidden rounded-[32px] border border-slate-200/90 bg-card shadow-[0_20px_50px_-15px_rgba(0,0,0,0.12)] active:cursor-grabbing dark:border-slate-800 dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)]"
       style={{ x, y, rotate }}
       drag
       dragSnapToOrigin
       dragElastic={0.8}
       onDragEnd={handleDragEnd}
-      onPointerDown={() => {
+      onPointerDown={(e) => {
         dragged.current = false;
+        start.current = { x: e.clientX, y: e.clientY };
       }}
       onDragStart={() => {
         dragged.current = true;
+      }}
+      // A click anywhere on the card opens the project, unless it ended a drag.
+      onClick={(e) => {
+        const moved = Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y);
+        if (!dragged.current && moved < 8) onOpen();
       }}
       initial={{ scale: 0.95, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
@@ -186,9 +192,7 @@ export function SwipeCard({
       <ProjectFace
         project={project}
         compat={compat}
-        onOpenDetail={() => {
-          if (!dragged.current) onOpen();
-        }}
+        hideDetailOnDesktop
       />
       <motion.div
         style={{ opacity: likeOpacity }}

@@ -9,7 +9,10 @@ export const STUDENTS: Student[] = [
     uf: "SP",
     skills: ["Python", "Estatística", "Git"],
     interests: ["Machine Learning", "Saúde", "Dados"],
-    bio: "5º semestre de Ciência da Computação.",
+    bio: "Estudo Ciência da Computação e gosto de aplicar dados e aprendizado de máquina a problemas de saúde pública. Procuro minha primeira iniciação científica.",
+    school: "USP · Ciência da Computação, 5º semestre",
+    contact: "ana.souza@exemplo.com",
+    link: "https://github.com/anasouza",
   },
   {
     id: "s2",
@@ -19,7 +22,9 @@ export const STUDENTS: Student[] = [
     uf: "PE",
     skills: ["Microscopia", "Coleta de campo", "R"],
     interests: ["Ecologia", "Biodiversidade"],
-    bio: "3º semestre de Ciências Biológicas.",
+    bio: "Curso Ciências Biológicas e participo de coletas de campo em áreas de mangue. Quero trabalhar com ecologia costeira.",
+    school: "UFPE · Ciências Biológicas, 3º semestre",
+    contact: "bruno.lima@exemplo.com",
   },
   {
     id: "s3",
@@ -29,14 +34,49 @@ export const STUDENTS: Student[] = [
     uf: "MG",
     skills: ["Arduino", "C++", "CAD"],
     interests: ["Robótica", "Energia solar"],
-    bio: "7º semestre de Engenharia Elétrica.",
+    bio: "Engenharia Elétrica, com projetos de robótica e energia solar. Gosto de prototipar com Arduino.",
+    school: "UFMG · Engenharia Elétrica, 7º semestre",
+    contact: "carla.mendes@exemplo.com",
   },
 ];
 
 export const PUBLISHERS: Publisher[] = [
-  { id: "p1", name: "Profa. Marina Costa", kind: "professor", organization: "USP" },
-  { id: "p2", name: "Prof. Rafael Alves", kind: "professor", organization: "UFPE" },
-  { id: "p3", name: "BioFuturo Labs", kind: "empresa", organization: "BioFuturo Labs" },
+  {
+    id: "p1",
+    name: "Profa. Marina Costa",
+    kind: "professor",
+    organization: "USP",
+    about:
+      "Grupo de pesquisa em ciência de dados aplicada à saúde da Universidade de São Paulo. Orientamos iniciações científicas com dados abertos e modelos de aprendizado de máquina.",
+    website: "https://www.usp.br",
+    city: "São Paulo",
+    uf: "SP",
+    contact: "marina.costa@exemplo.com",
+  },
+  {
+    id: "p2",
+    name: "Prof. Rafael Alves",
+    kind: "professor",
+    organization: "UFPE",
+    about:
+      "Laboratório de ecologia costeira e educação científica da Universidade Federal de Pernambuco, com projetos em manguezais, vida marinha e ensino de física.",
+    website: "https://www.ufpe.br",
+    city: "Recife",
+    uf: "PE",
+    contact: "rafael.alves@exemplo.com",
+  },
+  {
+    id: "p3",
+    name: "BioFuturo Labs",
+    kind: "instituicao",
+    organization: "BioFuturo Labs",
+    about:
+      "Empresa de biotecnologia e tecnologia ambiental. Abrimos vagas de iniciação científica em sensores, bioplásticos, robótica e modelos agrícolas.",
+    website: "https://biofuturo.exemplo.com",
+    city: "Campinas",
+    uf: "SP",
+    contact: "talentos@biofuturo.exemplo.com",
+  },
 ];
 
 const t = 1_700_000_000_000;

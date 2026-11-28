@@ -6,8 +6,10 @@ import { ApplyDialog } from "@/components/apply-dialog";
 import { ProjectSummary } from "@/components/project-row";
 import { useStudent } from "@/components/use-student";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { CardContent } from "@/components/ui/card";
+import { ClickableCard } from "@/components/clickable-card";
 import { getCompatibility } from "@/lib/compat";
+import { projectHref } from "@/lib/routes";
 import { actions, useAppState } from "@/lib/store";
 import type { Project } from "@/lib/types";
 
@@ -32,9 +34,11 @@ export default function SavedPage() {
         </p>
       )}
       {saved.map((p) => (
-        <Card key={p.id} className="rounded-3xl">
+        <ClickableCard key={p.id} href={projectHref(p.id)} label={`Ver detalhes: ${p.title}`}>
           <CardContent className="flex flex-wrap items-center justify-between gap-4">
-            <ProjectSummary project={p} compat={getCompatibility(student, p)} />
+            <div className="min-w-0 flex-1">
+              <ProjectSummary project={p} compat={getCompatibility(student, p)} />
+            </div>
             <div className="flex gap-2">
               <Button
                 variant="outline"
@@ -47,8 +51,9 @@ export default function SavedPage() {
               </Button>
             </div>
           </CardContent>
-        </Card>
+        </ClickableCard>
       ))}
+
       <ApplyDialog
         project={target}
         compat={target ? getCompatibility(student, target) : null}

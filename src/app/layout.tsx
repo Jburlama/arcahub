@@ -10,7 +10,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Arcahub",
+  title: "thinker · iniciação científica",
   description: "Encontre projetos de iniciativa científica perto da sua área.",
 };
 

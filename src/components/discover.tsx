@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence } from "framer-motion";
 import { Bookmark, Heart, Rotate3d, Undo2, X } from "lucide-react";
@@ -10,12 +11,12 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { getCompatibility, rankScore } from "@/lib/compat";
 import { getProgress, XP } from "@/lib/gamification";
+import { institutionHref, projectHref } from "@/lib/routes";
 import { actions, useAppState } from "@/lib/store";
 import type { Student } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -84,7 +85,6 @@ export function Discover({ student }: { student: Student }) {
   const [uf, setUf] = useState("");
   const [exitDir, setExitDir] = useState<ExitDir>(EXIT.like);
   const [applying, setApplying] = useState(false);
-  const [detail, setDetail] = useState(false);
   const [sent, setSent] = useState(false);
   const [sealsBefore, setSealsBefore] = useState<string[]>([]);
 
@@ -153,7 +153,11 @@ export function Discover({ student }: { student: Student }) {
       {/* Left: profile and filters (desktop) */}
       <aside className="sticky top-24 hidden flex-col gap-4 lg:col-span-3 lg:flex">
         <div className={cn(panel, "flex flex-col gap-3")}>
-          <div className="flex items-center gap-3">
+          <Link
+            href="/student/profile"
+            title="Abrir meu perfil"
+            className="flex items-center gap-3 rounded-2xl transition-opacity hover:opacity-80"
+          >
             <Avatar name={student.name} className="size-12" />
             <div className="min-w-0">
               <h3 className="truncate text-sm leading-tight font-extrabold">{student.name}</h3>
@@ -161,7 +165,7 @@ export function Discover({ student }: { student: Student }) {
                 {student.area} · {student.city}/{student.uf}
               </p>
             </div>
-          </div>
+          </Link>
           {[...student.skills, ...student.interests].length > 0 && (
             <div className="flex flex-wrap gap-1 border-t border-slate-100 pt-3 dark:border-slate-800">
               {[...student.skills, ...student.interests].map((t) => (
@@ -218,7 +222,11 @@ export function Discover({ student }: { student: Student }) {
           )}
           {deck[1] && (
             <div className="pointer-events-none absolute inset-0 scale-[0.95] overflow-hidden rounded-[32px] border border-slate-200 bg-card opacity-60 dark:border-slate-800">
-              <ProjectFace project={deck[1]} compat={getCompatibility(student, deck[1])} />
+              <ProjectFace
+                project={deck[1]}
+                compat={getCompatibility(student, deck[1])}
+                hideDetailOnDesktop
+              />
             </div>
           )}
           <AnimatePresence custom={exitDir}>
@@ -228,7 +236,7 @@ export function Discover({ student }: { student: Student }) {
                 project={top}
                 compat={compat}
                 onSwipe={act}
-                onOpen={() => setDetail(true)}
+                onOpen={() => router.push(projectHref(top.id))}
                 exitDir={exitDir}
               />
             )}
@@ -287,7 +295,11 @@ export function Discover({ student }: { student: Student }) {
         <div className={cn(panel, "flex flex-col gap-4 p-5")}>
           {top && compat ? (
             <>
-              <ProjectDetail project={top} compat={compat} />
+              <ProjectDetail
+                project={top}
+                compat={compat}
+                onViewPublisher={() => router.push(institutionHref(top.publisherId))}
+              />
               <Button
                 className="h-11 w-full gap-2 rounded-2xl bg-emerald-600 text-xs font-extrabold tracking-wider text-white uppercase shadow-lg shadow-emerald-600/25 hover:bg-emerald-500"
                 onClick={() => act("like")}
@@ -302,29 +314,6 @@ export function Discover({ student }: { student: Student }) {
           )}
         </div>
       </aside>
-
-      {/* Mobile/tablet detail */}
-      <Dialog open={detail && !!top} onOpenChange={setDetail}>
-        <DialogContent className="max-h-[88vh] gap-3 overflow-y-auto rounded-3xl sm:max-w-md">
-          <DialogTitle className="sr-only">{top?.title}</DialogTitle>
-          <DialogDescription className="sr-only">Detalhes e requisitos do projeto</DialogDescription>
-          {top && compat && <ProjectDetail project={top} compat={compat} />}
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setDetail(false)}>
-              Voltar ao card
-            </Button>
-            <Button
-              className="bg-emerald-600 text-white hover:bg-emerald-500"
-              onClick={() => {
-                setDetail(false);
-                act("like");
-              }}
-            >
-              <Heart /> Candidatar-me
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
 
       <ApplyDialog
         project={top ?? null}

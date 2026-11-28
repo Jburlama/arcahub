@@ -1,12 +1,14 @@
 "use client";
 
+import { ProgressCard } from "@/components/progress-card";
 import { ProjectSummary } from "@/components/project-row";
 import { StatusBadge } from "@/components/status-badge";
 import { useStudent } from "@/components/use-student";
-import { Card, CardContent } from "@/components/ui/card";
+import { CardContent } from "@/components/ui/card";
+import { ClickableCard } from "@/components/clickable-card";
 import { getCompatibility } from "@/lib/compat";
-import { ProgressCard } from "@/components/progress-card";
 import { getProgress } from "@/lib/gamification";
+import { projectHref } from "@/lib/routes";
 import { useAppState } from "@/lib/store";
 
 export default function ApplicationsPage() {
@@ -31,10 +33,16 @@ export default function ApplicationsPage() {
         const project = projects.find((p) => p.id === a.projectId);
         if (!project) return null;
         return (
-          <Card key={a.id} className="rounded-3xl">
+          <ClickableCard
+            key={a.id}
+            href={projectHref(project.id)}
+            label={`Ver detalhes: ${project.title}`}
+          >
             <CardContent className="flex flex-col gap-3">
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <ProjectSummary project={project} compat={getCompatibility(student, project)} />
+                <div className="min-w-0 flex-1">
+                  <ProjectSummary project={project} compat={getCompatibility(student, project)} />
+                </div>
                 <StatusBadge status={a.status} />
               </div>
               {a.message && (
@@ -43,9 +51,10 @@ export default function ApplicationsPage() {
                 </p>
               )}
             </CardContent>
-          </Card>
+          </ClickableCard>
         );
       })}
+
     </div>
   );
 }

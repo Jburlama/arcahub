@@ -5,14 +5,14 @@ import { Building2, Check, Circle, FlaskConical, MapPin, Users } from "lucide-re
 import type { Compatibility } from "@/lib/compat";
 import { areaStyle } from "@/lib/format";
 import { useAppState } from "@/lib/store";
-import type { Project } from "@/lib/types";
+import { PUBLISHER_KIND_LABEL, type Project } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { CompatBadge } from "./compat-badge";
 
 const fact =
   "rounded-xl border border-slate-200 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-slate-900/60";
 
-function Block({
+export function Block({
   icon: Icon,
   title,
   tone = "sky",
@@ -44,7 +44,16 @@ function Block({
 }
 
 /** Full project view: facts, description and requirements. */
-export function ProjectDetail({ project, compat }: { project: Project; compat: Compatibility }) {
+export function ProjectDetail({
+  project,
+  compat,
+  onViewPublisher,
+}: {
+  project: Project;
+  compat: Compatibility;
+  /** When set, the publisher row gets a button to open the institution profile. */
+  onViewPublisher?: () => void;
+}) {
   const { publishers } = useAppState();
   const publisher = publishers.find((p) => p.id === project.publisherId);
   const style = areaStyle(project.area);
@@ -87,7 +96,7 @@ export function ProjectDetail({ project, compat }: { project: Project; compat: C
         </div>
         <h3 className="relative mt-2 text-base leading-tight font-extrabold">{project.title}</h3>
         <p className="relative text-xs font-medium text-white/80">
-          {publisher?.name} · {publisher?.kind === "professor" ? "Professor" : "Empresa"}
+          {publisher?.name} · {publisher && PUBLISHER_KIND_LABEL[publisher.kind]}
         </p>
       </div>
 
@@ -106,14 +115,25 @@ export function ProjectDetail({ project, compat }: { project: Project; compat: C
           </span>
           <strong className="text-xs font-bold">{project.slots}</strong>
         </div>
-        <div className={cn(fact, "col-span-2")}>
-          <span className="flex items-center gap-1 text-[10px] font-medium text-slate-500 dark:text-slate-400">
-            <Building2 className="size-3" /> Publicado por
-          </span>
-          <strong className="text-xs font-bold">
-            {publisher?.name}
-            {publisher && publisher.organization !== publisher.name && ` · ${publisher.organization}`}
-          </strong>
+        <div className={cn(fact, "col-span-2 flex items-center justify-between gap-2")}>
+          <div className="min-w-0">
+            <span className="flex items-center gap-1 text-[10px] font-medium text-slate-500 dark:text-slate-400">
+              <Building2 className="size-3" /> Publicado por
+            </span>
+            <strong className="text-xs font-bold">
+              {publisher?.name}
+              {publisher && publisher.organization !== publisher.name && ` · ${publisher.organization}`}
+            </strong>
+          </div>
+          {onViewPublisher && (
+            <button
+              type="button"
+              onClick={onViewPublisher}
+              className="shrink-0 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-sky-700 transition hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300"
+            >
+              Ver perfil
+            </button>
+          )}
         </div>
       </div>
 

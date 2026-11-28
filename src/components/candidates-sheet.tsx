@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, X } from "lucide-react";
+import { useState } from "react";
+import { Check, UserRound, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,6 +15,7 @@ import { getCompatibility } from "@/lib/compat";
 import { actions, useAppState } from "@/lib/store";
 import type { Project } from "@/lib/types";
 import { CompatBadge } from "./compat-badge";
+import { ProfileDialog, StudentProfileView } from "./profile-view";
 import { StatusBadge } from "./status-badge";
 
 export function CandidatesSheet({
@@ -24,6 +26,8 @@ export function CandidatesSheet({
   onClose: () => void;
 }) {
   const { applications, students } = useAppState();
+  const [profileId, setProfileId] = useState<string | null>(null);
+  const profile = students.find((s) => s.id === profileId) ?? null;
   const list = project
     ? applications
         .filter((a) => a.projectId === project.id)
@@ -67,6 +71,9 @@ export function CandidatesSheet({
                   Falta: {compat.missing.join(", ")}
                 </p>
               )}
+              <Button variant="ghost" size="sm" className="w-fit" onClick={() => setProfileId(student.id)}>
+                <UserRound /> Ver perfil completo
+              </Button>
               {app.message && (
                 <p className="rounded-md bg-muted px-3 py-2 text-sm">“{app.message}”</p>
               )}
@@ -90,6 +97,13 @@ export function CandidatesSheet({
           ))}
         </div>
       </SheetContent>
+      <ProfileDialog
+        open={!!profile}
+        onOpenChange={(o) => !o && setProfileId(null)}
+        title={profile?.name ?? "Perfil"}
+      >
+        {profile && <StudentProfileView student={profile} />}
+      </ProfileDialog>
     </Sheet>
   );
 }

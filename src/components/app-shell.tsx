@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { Bookmark, Compass, FolderKanban, Heart, LogOut, RotateCcw, Search } from "lucide-react";
+import { Bookmark, Compass, FolderKanban, Heart, LogOut, RotateCcw, Search, User } from "lucide-react";
 import { Avatar, Brand } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { actions, useHydrated, useSessionUser } from "@/lib/store";
 import { cn } from "@/lib/utils";
-import type { Role } from "@/lib/types";
+import { PUBLISHER_KIND_LABEL, type Role } from "@/lib/types";
 
 const NAV: Record<Role, { href: string; label: string; icon: typeof Compass }[]> = {
   student: [
@@ -16,8 +16,12 @@ const NAV: Record<Role, { href: string; label: string; icon: typeof Compass }[]>
     { href: "/student/search", label: "Buscar", icon: Search },
     { href: "/student/saved", label: "Salvos", icon: Bookmark },
     { href: "/student/applications", label: "Candidaturas", icon: Heart },
+    { href: "/student/profile", label: "Perfil", icon: User },
   ],
-  publisher: [{ href: "/publisher", label: "Meus projetos", icon: FolderKanban }],
+  publisher: [
+    { href: "/publisher", label: "Meus projetos", icon: FolderKanban },
+    { href: "/publisher/profile", label: "Perfil", icon: User },
+  ],
 };
 
 const iconButton =
@@ -46,7 +50,7 @@ export function AppShell({
   const subtitle =
     session.role === "student"
       ? `${session.user.area} · ${session.user.city}/${session.user.uf}`
-      : `${session.user.kind === "professor" ? "Professor" : "Empresa"} · ${session.user.organization}`;
+      : `${PUBLISHER_KIND_LABEL[session.user.kind]} · ${session.user.organization}`;
 
   return (
     <div className="flex min-h-screen flex-1 flex-col">
@@ -97,7 +101,11 @@ export function AppShell({
             <LogOut className="size-4" />
             <span className="sr-only">Trocar perfil</span>
           </button>
-          <div className="hidden items-center gap-2 border-l border-slate-200 pl-2 sm:flex dark:border-slate-800">
+          <Link
+            href={role === "student" ? "/student/profile" : "/publisher/profile"}
+            title="Abrir meu perfil"
+            className="flex items-center gap-2 rounded-2xl border-l border-slate-200 pl-2 transition-opacity hover:opacity-80 dark:border-slate-800"
+          >
             <Avatar name={session.user.name} />
             <div className="hidden flex-col text-left lg:flex">
               <span className="text-xs leading-tight font-bold">{session.user.name}</span>
@@ -105,7 +113,7 @@ export function AppShell({
                 <span className="inline-block size-1.5 rounded-full bg-emerald-500" /> {subtitle}
               </span>
             </div>
-          </div>
+          </Link>
         </div>
       </header>
       <main className="mx-auto w-full max-w-7xl flex-1 p-3 sm:p-5 lg:p-6">{children}</main>

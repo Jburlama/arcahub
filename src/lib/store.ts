@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { SEED_STATE, SEED_PROJECTS } from "./seed";
+import { PUBLISHERS, SEED_PROJECTS, SEED_STATE, STUDENTS } from "./seed";
 import type {
   AppState,
   ApplicationStatus,
@@ -17,13 +17,26 @@ const KEY = "arcahub:v2";
 let state: AppState | null = null;
 const listeners = new Set<() => void>();
 
-/** Sample projects saved before illustrations existed get their image back. */
+/** Fills in data added to the sample content after it was first saved. */
 function withSeedImages(s: AppState): AppState {
   return {
     ...s,
     projects: s.projects.map((p) =>
       p.image ? p : { ...p, image: SEED_PROJECTS.find((x) => x.id === p.id)?.image },
     ),
+    // Sample profiles saved before the new profile fields existed get them filled in.
+    students: s.students.map((u) => {
+      const seed = STUDENTS.find((x) => x.id === u.id);
+      return seed ? { ...seed, ...u, school: u.school ?? seed.school, contact: u.contact ?? seed.contact, link: u.link ?? seed.link } : u;
+    }),
+    publishers: s.publishers.map((u) => {
+      // "empresa" was renamed to "instituicao".
+      if ((u.kind as string) === "empresa") u = { ...u, kind: "instituicao" };
+      const seed = PUBLISHERS.find((x) => x.id === u.id);
+      return seed
+        ? { ...seed, ...u, about: u.about ?? seed.about, website: u.website ?? seed.website, city: u.city ?? seed.city, uf: u.uf ?? seed.uf, contact: u.contact ?? seed.contact }
+        : u;
+    }),
   };
 }
 
@@ -102,6 +115,47 @@ export const actions = {
       session: { role: "student", userId: student.id },
     });
     return student;
+  },
+  updateStudent(studentId: string, patch: Partial<Omit<Student, "id">>) {
+    const s = load();
+    commit({
+      ...s,
+      students: s.students.map((u) => (u.id === studentId ? { ...u, ...patch } : u)),
+    });
+  },
+  updatePublisher(publisherId: string, patch: Partial<Omit<Publisher, "id">>) {
+    const s = load();
+    commit({
+      ...s,
+      publishers: s.publishers.map((u) => (u.id === publisherId ? { ...u, ...patch } : u)),
+    });
+  },
+
+  /** Removes a student and everything tied to them. */
+  deleteStudent(studentId: string) {
+    const s = load();
+    commit({
+      ...s,
+      students: s.students.filter((u) => u.id !== studentId),
+      applications: s.applications.filter((a) => a.studentId !== studentId),
+      interactions: s.interactions.filter((i) => i.studentId !== studentId),
+      session: s.session?.userId === studentId ? null : s.session,
+    });
+  },
+  /** Removes a publisher, their projects, and the applications to those projects. */
+  deletePublisher(publisherId: string) {
+    const s = load();
+    const removed = new Set(
+      s.projects.filter((p) => p.publisherId === publisherId).map((p) => p.id),
+    );
+    commit({
+      ...s,
+      publishers: s.publishers.filter((u) => u.id !== publisherId),
+      projects: s.projects.filter((p) => !removed.has(p.id)),
+      applications: s.applications.filter((a) => !removed.has(a.projectId)),
+      interactions: s.interactions.filter((i) => !removed.has(i.projectId)),
+      session: s.session?.userId === publisherId ? null : s.session,
+    });
   },
   createPublisher(input: Omit<Publisher, "id">): Publisher {
     const publisher: Publisher = { ...input, id: uid("u") };

@@ -2,17 +2,25 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Building2, GraduationCap } from "lucide-react";
+import { Building2, GraduationCap, Trash2 } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TagInput } from "@/components/tag-input";
 import { actions, useAppState } from "@/lib/store";
-import type { Role } from "@/lib/types";
+import type { PublisherKind, Role } from "@/lib/types";
 
 const selectClass =
   "h-8 w-full rounded-lg border border-input bg-background px-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
@@ -75,12 +83,19 @@ function StudentForm({ onDone }: { onDone: () => void }) {
       </div>
       <div className="grid gap-1.5">
         <Label htmlFor="st-skills">Habilidades (Enter para adicionar)</Label>
-        <TagInput id="st-skills" value={skills} onChange={setSkills} placeholder="Ex.: Python" />
+        <TagInput
+          id="st-skills"
+          tags="below"
+          value={skills}
+          onChange={setSkills}
+          placeholder="Ex.: Python"
+        />
       </div>
       <div className="grid gap-1.5">
         <Label htmlFor="st-interests">Interesses (Enter para adicionar)</Label>
         <TagInput
           id="st-interests"
+          tags="below"
           value={interests}
           onChange={setInterests}
           placeholder="Ex.: Ecologia"
@@ -95,7 +110,7 @@ function StudentForm({ onDone }: { onDone: () => void }) {
 
 function PublisherForm({ onDone }: { onDone: () => void }) {
   const [name, setName] = useState("");
-  const [kind, setKind] = useState<"professor" | "empresa">("professor");
+  const [kind, setKind] = useState<PublisherKind>("professor");
   const [organization, setOrganization] = useState("");
   const valid = name.trim().length > 0;
 
@@ -122,14 +137,14 @@ function PublisherForm({ onDone }: { onDone: () => void }) {
           id="pb-kind"
           className={selectClass}
           value={kind}
-          onChange={(e) => setKind(e.target.value as "professor" | "empresa")}
+          onChange={(e) => setKind(e.target.value as PublisherKind)}
         >
           <option value="professor">Professor</option>
-          <option value="empresa">Empresa</option>
+          <option value="instituicao">Instituição</option>
         </select>
       </div>
       <div className="grid gap-1.5">
-        <Label htmlFor="pb-org">Instituição ou empresa (opcional)</Label>
+        <Label htmlFor="pb-org">Nome da instituição (opcional)</Label>
         <Input id="pb-org" value={organization} onChange={(e) => setOrganization(e.target.value)} />
       </div>
       <Button type="submit" disabled={!valid}>
@@ -144,6 +159,8 @@ export default function Home() {
   const { students, publishers } = useAppState();
   const myStudents = students.filter((s) => s.id.startsWith("u"));
   const myPublishers = publishers.filter((p) => p.id.startsWith("u"));
+
+  const [toDelete, setToDelete] = useState<{ role: Role; id: string; name: string } | null>(null);
 
   const go = (role: Role) => router.push(role === "student" ? "/student" : "/publisher");
 
@@ -189,34 +206,85 @@ export default function Home() {
           </CardHeader>
           <CardContent className="flex flex-col gap-2">
             {myStudents.map((s) => (
-              <Button
-                key={s.id}
-                variant="outline"
-                className="justify-start"
-                onClick={() => {
-                  actions.login("student", s.id);
-                  go("student");
-                }}
-              >
-                <GraduationCap /> {s.name} · estudante
-              </Button>
+              <div key={s.id} className="flex gap-2">
+                <Button
+                  variant="outline"
+                  className="min-w-0 flex-1 justify-start"
+                  onClick={() => {
+                    actions.login("student", s.id);
+                    go("student");
+                  }}
+                >
+                  <GraduationCap /> <span className="truncate">{s.name} · estudante</span>
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="text-rose-500"
+                  title={`Apagar perfil de ${s.name}`}
+                  onClick={() => setToDelete({ role: "student", id: s.id, name: s.name })}
+                >
+                  <Trash2 />
+                  <span className="sr-only">Apagar perfil de {s.name}</span>
+                </Button>
+              </div>
             ))}
             {myPublishers.map((p) => (
-              <Button
-                key={p.id}
-                variant="outline"
-                className="justify-start"
-                onClick={() => {
-                  actions.login("publisher", p.id);
-                  go("publisher");
-                }}
-              >
-                <Building2 /> {p.name} · publicador
-              </Button>
+              <div key={p.id} className="flex gap-2">
+                <Button
+                  variant="outline"
+                  className="min-w-0 flex-1 justify-start"
+                  onClick={() => {
+                    actions.login("publisher", p.id);
+                    go("publisher");
+                  }}
+                >
+                  <Building2 /> <span className="truncate">{p.name} · publicador</span>
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="text-rose-500"
+                  title={`Apagar perfil de ${p.name}`}
+                  onClick={() => setToDelete({ role: "publisher", id: p.id, name: p.name })}
+                >
+                  <Trash2 />
+                  <span className="sr-only">Apagar perfil de {p.name}</span>
+                </Button>
+              </div>
             ))}
           </CardContent>
         </Card>
       )}
+
+      <Dialog open={!!toDelete} onOpenChange={(o) => !o && setToDelete(null)}>
+        <DialogContent className="rounded-3xl">
+          <DialogHeader>
+            <DialogTitle>Apagar perfil de {toDelete?.name}?</DialogTitle>
+            <DialogDescription>
+              {toDelete?.role === "publisher"
+                ? "Os projetos publicados por este perfil e as candidaturas recebidas também serão apagados."
+                : "As candidaturas e os projetos salvos por este perfil também serão apagados."}{" "}
+              Esta ação não pode ser desfeita.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setToDelete(null)}>
+              Cancelar
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={() => {
+                if (toDelete?.role === "student") actions.deleteStudent(toDelete.id);
+                else if (toDelete) actions.deletePublisher(toDelete.id);
+                setToDelete(null);
+              }}
+            >
+              Apagar
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </main>
   );
 }

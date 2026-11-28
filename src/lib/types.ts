@@ -9,13 +9,29 @@ export type Student = {
   skills: string[];
   interests: string[];
   bio: string;
+  /** Escola, curso ou instituição de ensino. */
+  school?: string;
+  contact?: string;
+  link?: string;
+};
+
+export type PublisherKind = "professor" | "instituicao";
+
+export const PUBLISHER_KIND_LABEL: Record<PublisherKind, string> = {
+  professor: "Professor",
+  instituicao: "Instituição",
 };
 
 export type Publisher = {
   id: string;
   name: string;
-  kind: "professor" | "empresa";
+  kind: PublisherKind;
   organization: string;
+  about?: string;
+  website?: string;
+  city?: string;
+  uf?: string;
+  contact?: string;
 };
 
 export type ProjectStatus = "open" | "closed";
