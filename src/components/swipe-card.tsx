@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, useMotionValue, useTransform, type PanInfo } from "framer-motion";
 import { ArrowUp, Bookmark, ChevronUp, Heart, MapPin, Users, X } from "lucide-react";
 import type { Compatibility } from "@/lib/compat";
-import { areaStyle } from "@/lib/format";
+import { areaStyle, assetPath } from "@/lib/format";
 import { useAppState } from "@/lib/store";
 import { PUBLISHER_KIND_LABEL, type Project } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -48,7 +48,7 @@ export function ProjectFace({
       <div className={cn("relative h-[52%] shrink-0 overflow-hidden bg-gradient-to-br", style.gradient)}>
         {project.image ? (
           <Image
-            src={project.image}
+            src={assetPath(project.image)}
             alt=""
             fill
             unoptimized

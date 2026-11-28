@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Building2, Check, Circle, FlaskConical, MapPin, Users } from "lucide-react";
 import type { Compatibility } from "@/lib/compat";
-import { areaStyle } from "@/lib/format";
+import { areaStyle, assetPath } from "@/lib/format";
 import { useAppState } from "@/lib/store";
 import { PUBLISHER_KIND_LABEL, type Project } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -69,7 +69,7 @@ export function ProjectDetail({
         {project.image ? (
           <>
             <Image
-              src={project.image}
+              src={assetPath(project.image)}
               alt=""
               fill
               unoptimized

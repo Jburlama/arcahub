@@ -48,3 +48,8 @@ export function toSafeUrl(input?: string): string | null {
     return null;
   }
 }
+
+/** Prefixes root-relative asset paths with the configured base path. */
+export function assetPath(src: string): string {
+  return src.startsWith("/") ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${src}` : src;
+}
