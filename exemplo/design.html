@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>thinker · iniciação científica</title>
+  
+  <!-- Tailwind CSS CDN com suporte à classe dark -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            thinker: {
+              cyan: '#38bdf8',
+              blue: '#0284c7',
+              purple: '#a855f7',
+              pink: '#ec4899',
+              rose: '#f43f5e',
+              emerald: '#10b981',
+              darkbg: '#090d16',
+              darkcard: '#111827',
+              lightbg: '#f8fafc',
+              lightcard: '#ffffff'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Transições globais de tema */
+    *, *::before, *::after {
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    body {
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Scrollbars elegantes */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.35);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(156, 163, 175, 0.6);
+    }
+
+    /* Brilhos gradientes */
+    .brand-gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 45%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-gradient-bg {
+      background: linear-gradient(135deg, #0284c7 0%, #9333ea 50%, #f43f5e 100%);
+    }
+
+    .badge-glow {
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+    }
+
+    .pulse-subtle {
+      animation: pulseSubtle 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseSubtle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* Animação do Sheet Mobile */
+    .sheet-mobile-transition {
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+    }
+
+    /* Animação suave do card */
+    .card-swipe-transition {
+      transition: transform 0.35s cubic-bezier(0.2, 0.85, 0.32, 1.05), opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 dark:bg-[#080d19] dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-pink-500 selection:text-white overflow-x-hidden">
+
+  <!-- ======================================================== -->
+  <!-- TOPO GLOBAL (RESPONSIVO PARA TODAS AS TELAS)            -->
+  <!-- ======================================================== -->
+  <header class="w-full bg-white/90 dark:bg-[#0c1222]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 sticky top-0 z-40 px-4 sm:px-6 py-2.5 flex items-center justify-between">
+    
+    <!-- LADO ESQUERDO: LOGOTIPO "thinker" COM MEIO CÉREBRO TECH SVG -->
+    <div class="flex items-center gap-3">
+      <div class="relative flex items-center justify-center p-1 rounded-2xl bg-gradient-to-tr from-sky-500/10 via-purple-500/10 to-pink-500/10 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <!-- SVG FIEL AO MODELO FORNECIDO: MEIO CÉREBRO + RAMIFICAÇÕES DE CIRCUITO -->
+        <svg class="w-9 h-9 sm:w-10 sm:h-10" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="thinkerBrainGrad" x1="50" y1="50" x2="450" y2="450" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="35%" stop-color="#0284c7" />
+              <stop offset="70%" stop-color="#a855f7" />
+              <stop offset="100%" stop-color="#ec4899" />
+            </linearGradient>
+            <linearGradient id="thinkerCircuitGrad" x1="280" y1="80" x2="460" y2="420" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#818cf8" />
+              <stop offset="50%" stop-color="#c084fc" />
+              <stop offset="100%" stop-color="#f43f5e" />
+            </linearGradient>
+          </defs>
+
+          <!-- MEIO CÉREBRO ESQUERDO COM LÓBULOS E CORTE VERTICAL RETO -->
+          <path d="M 285 28 
+                   C 255 28 230 45 220 70 
+                   C 195 55 160 62 145 92 
+                   C 110 88 80 120 85 158 
+                   C 50 180 40 230 65 270 
+                   C 35 305 45 365 85 390 
+                   C 80 425 110 455 145 458 
+                   C 165 480 205 485 235 468 
+                   C 255 480 275 475 285 465 
+                   Z" 
+                fill="url(#thinkerBrainGrad)" />
+
+          <!-- SULCOS E CIRCUNVOLUÇÕES CEREBRAIS BRANCAS ESTILIZADAS -->
+          <path d="M 160 140 C 185 130 205 155 210 170" stroke="#ffffff" stroke-width="16" stroke-linecap="round" fill="none" opacity="0.95" />
+          <path d="M 115 230 C 145 220 170 255 165 275" stroke="#ffffff" stroke-width="16" stroke-linecap="round" fill="none" opacity="0.95" />
+          <path d="M 205 235 C 220 220 250 225 255 245" stroke="#ffffff" stroke-width="16" stroke-linecap="round" fill="none" opacity="0.95" />
+          <path d="M 125 340 C 150 325 180 345 180 370" stroke="#ffffff" stroke-width="16" stroke-linecap="round" fill="none" opacity="0.95" />
+          <path d="M 225 315 C 245 320 265 340 255 365" stroke="#ffffff" stroke-width="16" stroke-linecap="round" fill="none" opacity="0.95" />
+          <path d="M 225 405 C 245 400 260 425 250 445" stroke="#ffffff" stroke-width="16" stroke-linecap="round" fill="none" opacity="0.95" />
+
+          <!-- RAMIFICAÇÕES TECNOLÓGICAS DE CIRCUITO À DIREITA -->
+          <!-- Trilha 1 (Topo) -->
+          <path d="M 285 85 L 370 85" stroke="url(#thinkerCircuitGrad)" stroke-width="18" stroke-linecap="round" fill="none" />
+          <circle cx="395" cy="85" r="28" fill="url(#thinkerCircuitGrad)" />
+
+          <!-- Trilha 2 (Com cotovelo em ângulo reto) -->
+          <path d="M 285 170 L 350 170 L 350 140 L 420 140" stroke="url(#thinkerCircuitGrad)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <circle cx="445" cy="140" r="28" fill="url(#thinkerCircuitGrad)" />
+
+          <!-- Trilha 3 (Central Direta) -->
+          <path d="M 285 255 L 380 255" stroke="url(#thinkerCircuitGrad)" stroke-width="18" stroke-linecap="round" fill="none" />
+          <circle cx="405" cy="255" r="28" fill="url(#thinkerCircuitGrad)" />
+
+          <!-- Trilha 4 (Com cotovelo inferior) -->
+          <path d="M 285 340 L 350 340 L 350 375 L 420 375" stroke="url(#thinkerCircuitGrad)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <circle cx="445" cy="375" r="28" fill="url(#thinkerCircuitGrad)" />
+
+          <!-- Trilha 5 (Base Direta) -->
+          <path d="M 285 435 L 375 435" stroke="url(#thinkerCircuitGrad)" stroke-width="18" stroke-linecap="round" fill="none" />
+          <circle cx="400" cy="435" r="28" fill="url(#thinkerCircuitGrad)" />
+        </svg>
+      </div>
+
+      <!-- TEXTO DO LOGOTIPO: "thinker" EM CAIXA BAIXA -->
+      <div class="flex flex-col">
+        <div class="flex items-center gap-1.5">
+          <span class="text-2xl font-black lowercase tracking-tight brand-gradient-text">thinker</span>
+          <span class="hidden sm:inline-block text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+            ic · ensino médio
+          </span>
+        </div>
+        <span class="text-[10px] -mt-1 text-slate-500 dark:text-slate-400 font-medium">plataforma de iniciação científica</span>
+      </div>
+    </div>
+
+    <!-- CENTRO: NAVEGAÇÃO DESKTOP / TABLET -->
+    <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-900/80 p-1 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs font-semibold">
+      <button class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-sky-600 dark:text-sky-400 shadow-sm font-bold flex items-center gap-1.5">
+        <i class="fa-solid fa-compass"></i> Descobrir
+      </button>
+      <button onclick="toggleNotification('Aba Meus Matches: 3 inscrições em análise')" class="px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5">
+        <i class="fa-solid fa-heart"></i> Matches
+        <span class="w-4 h-4 rounded-full bg-emerald-500 text-white text-[9px] flex items-center justify-center font-bold">3</span>
+      </button>
+      <button onclick="toggleNotification('Diário Científico: 4 anotações semanais salvas')" class="px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5">
+        <i class="fa-solid fa-book-bookmark"></i> Diário de Bordo
+      </button>
+      <button onclick="toggleNotification('Orientador Virtual: Tudo em dia!')" class="px-3.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5">
+        <i class="fa-solid fa-shield-halved text-amber-500"></i> Manter Bolsa
+      </button>
+    </nav>
+
+    <!-- DIREITA: AÇÕES (TEMA CLARO/ESCURO, NOTIFICAÇÃO E PERFIL) -->
+    <div class="flex items-center gap-2">
+      <!-- BOTÃO ALTERNAR TEMA CLARO / ESCURO -->
+      <button 
+        id="themeToggleBtn"
+        onclick="toggleTheme()" 
+        class="w-10 h-10 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-amber-500 dark:text-amber-300 hover:scale-105 active:scale-95 transition shadow-sm"
+        title="Alternar entre modo Claro e Escuro"
+      >
+        <i id="themeIcon" class="fa-solid fa-sun text-sm"></i>
+      </button>
+
+      <!-- Notificação -->
+      <button onclick="toggleNotification('Você tem 2 novos editais compatíveis com seu perfil!')" class="relative w-10 h-10 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white active:scale-95 transition shadow-sm">
+        <i class="fa-regular fa-bell text-sm"></i>
+        <span class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white dark:ring-slate-900"></span>
+      </button>
+
+      <!-- Avatar Usuário (Aluno) -->
+      <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-slate-800">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-sky-400 via-purple-500 to-pink-500 p-0.5 shadow-sm">
+          <div class="w-full h-full rounded-[14px] bg-white dark:bg-slate-900 flex items-center justify-center font-black text-xs text-sky-600 dark:text-sky-400">
+            EM
+          </div>
+        </div>
+        <div class="hidden lg:flex flex-col text-left">
+          <span class="text-xs font-bold leading-tight">Lucas Silva</span>
+          <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span> 2º Ano · CIEP 175
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- CORPO PRINCIPAL RESPONSIVO (GRID ADAPTATIVO)             -->
+  <!-- ======================================================== -->
+  <div class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-5 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    
+    <!-- ======================================================== -->
+    <!-- COLUNA ESQUERDA (DESKTOP / TABLET): PAINEL DO CIENTISTA  -->
+    <!-- ======================================================== -->
+    <aside class="hidden lg:flex lg:col-span-3 flex-col gap-4 sticky top-20">
+      
+      <!-- Card Perfil & XP do Jovem Cientista -->
+      <div class="p-4 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800/90 shadow-sm flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-400 via-indigo-500 to-pink-500 p-0.5 shadow-md shadow-sky-500/20">
+            <div class="w-full h-full rounded-[14px] bg-slate-900 flex items-center justify-center text-white text-lg font-black">
+              LS
+            </div>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold leading-tight text-slate-900 dark:text-white">Lucas Silva</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Escola Pública Estadual</p>
+            <span class="inline-block mt-0.5 text-[10px] font-bold text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 px-2 py-0.5 rounded-md border border-sky-200 dark:border-sky-800">
+              Nível 2 · Cientista Júnior
+            </span>
+          </div>
+        </div>
+
+        <!-- Barra de Progresso Gamificada -->
+        <div class="space-y-1.5 pt-1">
+          <div class="flex justify-between text-[11px] font-bold">
+            <span class="text-slate-500 dark:text-slate-400">Progresso do Ciclo</span>
+            <span class="text-emerald-600 dark:text-emerald-400 font-extrabold">250 / 500 XP</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full rounded-full brand-gradient-bg" style="width: 50%;"></div>
+          </div>
+        </div>
+
+        <!-- Selos Conquistados -->
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-2">Selos de Destaque</span>
+          <div class="flex gap-2">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/60 flex items-center justify-center text-base" title="Selo Primeiro Passo (+50 XP)">
+              🏅
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-950/40 border border-sky-300 dark:border-sky-700/60 flex items-center justify-center text-base" title="Selo Diário Ativo (4 semanas seguidas)">
+              📘
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700/60 flex items-center justify-center text-base" title="Selo Frequência Blindada">
+              🛡️
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-400 text-xs" title="Próximo: Relatório Parcial">
+              <i class="fa-solid fa-lock text-[10px]"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtro Rápido de Chamadas (Desktop) -->
+      <div class="p-4 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800/90 shadow-sm flex flex-col gap-2.5">
+        <h4 class="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-slate-200 flex items-center gap-2">
+          <i class="fa-solid fa-tags text-sky-500"></i> Tipo de Chamada
+        </h4>
+        <div class="space-y-1.5 text-xs font-semibold">
+          <label class="flex items-center justify-between p-2 rounded-xl bg-sky-50/70 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-sky-800 dark:text-sky-300 cursor-pointer">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-earth-americas text-xs"></i> Chamada Pública</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-200/60 dark:bg-sky-900">12</span>
+          </label>
+          <label class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-lock text-xs"></i> Chamada Privada</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700">4</span>
+          </label>
+          <label class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-bolt text-xs"></i> Chamada Autônoma</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700">7</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Mascote Lume: Dica Acolhedora na Barra Lateral -->
+      <div class="p-4 rounded-3xl bg-gradient-to-br from-amber-500/10 via-purple-500/5 to-pink-500/10 border border-amber-500/30 dark:border-amber-500/20 shadow-sm flex items-start gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-amber-400/20 text-amber-600 dark:text-amber-300 flex items-center justify-center text-xl shrink-0">
+          💡
+        </div>
+        <div class="text-xs">
+          <strong class="text-amber-800 dark:text-amber-300 block font-extrabold mb-0.5">Lume explica:</strong>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+            Você sabia? Estudantes com Iniciação Científica no Ensino Médio têm 4x mais chances de conseguir bolsas completas e vagas de estágio técnico.
+          </p>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ======================================================== -->
+    <!-- COLUNA CENTRAL (DISCOVERY TINDER RESPONSIVO)              -->
+    <!-- ======================================================== -->
+    <main class="w-full lg:col-span-5 flex flex-col items-center">
+      
+      <!-- Container Mobile-Friendly do Card (Com altura balanceada) -->
+      <div class="w-full max-w-[420px] lg:max-w-none h-[640px] sm:h-[680px] bg-transparent flex flex-col justify-between relative">
+        
+        <!-- CARD TINDER COM ELEVAÇÃO E BORDA DINÂMICA -->
+        <div id="cardContainer" class="card-swipe-transition relative w-full h-[85%] rounded-[32px] overflow-hidden bg-white dark:bg-[#111827] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.12)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border border-slate-200/90 dark:border-slate-800 flex flex-col">
+          
+          <!-- PARTE SUPERIOR DO CARD: FOTO + OVERLAYS + TAGS -->
+          <div class="relative w-full h-[60%] overflow-hidden cursor-pointer group" onclick="handleCardClick()">
+            <img 
+              id="cardImage" 
+              src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80" 
+              alt="Pesquisa Petrobras SENAI"
+              class="w-full h-full object-cover object-center filter brightness-[0.96] group-hover:scale-105 transition-transform duration-700"
+              onerror="this.src='https://placehold.co/900x900/0284c7/ffffff?text=thinker+IC+Industrial'"
+            />
+            
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+
+            <!-- BADGES DE CHAMADA PÚBLICA E VALOR DA BOLSA -->
+            <div class="absolute top-4 left-4 flex flex-col gap-1.5 z-10">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-blue-600/90 text-white backdrop-blur-md border border-blue-400/40 badge-glow">
+                <i class="fa-solid fa-earth-americas text-[10px]"></i> Chamada Pública
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/90 text-white backdrop-blur-md">
+                <i class="fa-solid fa-hand-holding-dollar text-[9px]"></i> Bolsa R$ 300 - R$ 700/mês
+              </span>
+            </div>
+
+            <!-- MASCOTE LUME NO CANTO SUPERIOR DIREITO -->
+            <div class="absolute top-4 right-4 z-10 flex items-center gap-1.5 bg-slate-900/85 backdrop-blur-md px-3 py-1.5 rounded-2xl border border-slate-700/80 shadow-md">
+              <span class="text-sm">💡</span>
+              <span class="text-[10px] font-bold text-sky-300">Lume te apoia!</span>
+            </div>
+
+            <!-- BOTÃO EXPANDIR DETALHES -->
+            <button 
+              type="button"
+              onclick="event.stopPropagation(); openExpandedEdital();"
+              class="absolute bottom-4 right-4 w-11 h-11 rounded-full bg-white/20 hover:bg-white/35 backdrop-blur-md border border-white/40 text-white flex items-center justify-center transition-all duration-200 active:scale-90 group/btn shadow-lg"
+              title="Expandir informações do edital"
+            >
+              <i class="fa-solid fa-arrow-up text-sm transform group-hover/btn:-translate-y-0.5 transition-transform"></i>
+            </button>
+          </div>
+
+          <!-- PARTE INFERIOR DO CARD: CONTEÚDO HUMANIZADO -->
+          <div class="relative flex-1 p-4 sm:p-5 bg-white dark:bg-[#111827] flex flex-col justify-between -mt-4 rounded-t-[28px] z-10 border-t border-slate-100 dark:border-slate-800">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug">
+                    Cursos Técnicos & Iniciação Industrial
+                  </h2>
+                  <span title="Parceria Oficial Verificada" class="text-sky-500 text-sm">
+                    <i class="fa-solid fa-circle-check"></i>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Instituições Parceiras -->
+              <p class="text-xs font-bold text-emerald-700 dark:text-emerald-400 mt-1 flex items-center gap-1.5">
+                <i class="fa-solid fa-building-columns text-[10px]"></i> Petrobras & SENAI · Polo RJ & Nacional
+              </p>
+
+              <!-- Resumo do Edital -->
+              <p class="text-xs text-slate-600 dark:text-slate-300 font-normal mt-2 line-clamp-2 leading-relaxed">
+                Capacitação prática em laboratórios com bolsa auxílio mensal. Pesquise novas fontes de energia e ganhe certificado profissional antes de terminar a escola.
+              </p>
+
+              <!-- Tags de Áreas -->
+              <div class="flex flex-wrap gap-1.5 mt-2.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  ⚡ Transição Energética
+                </span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  🏫 Ensino Médio Público
+                </span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60">
+                  ⏱️ 12 meses
+                </span>
+              </div>
+            </div>
+
+            <!-- Chamada para Ação no Mobile/Tablet -->
+            <div onclick="openExpandedEdital()" class="pt-1 flex items-center justify-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-sky-500 cursor-pointer transition">
+              <span>Ver edital completo, regras e checklist</span>
+              <i class="fa-solid fa-chevron-up text-[9px] animate-bounce text-sky-500"></i>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- BARRA DE AÇÕES INFERIOR: PASSAR, SUPER MATCH, MATCH, REWIND, SAVE -->
+        <div class="w-full pt-3 px-4 sm:px-6 flex justify-between items-center z-20">
+          
+          <!-- Desfazer / Reset -->
+          <button 
+            onclick="resetCardVisual()" 
+            class="w-11 h-11 rounded-2xl bg-white dark:bg-slate-800 text-amber-500 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-sm shadow-sm hover:bg-slate-50 dark:hover:bg-slate-750 transition active:scale-90"
+            title="Voltar ao início"
+          >
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+
+          <!-- Botão Passar (X Vermelho) -->
+          <button 
+            onclick="actionPass()" 
+            class="w-14 h-14 rounded-full bg-white dark:bg-slate-800 text-rose-500 border-2 border-rose-500/80 flex items-center justify-center text-xl shadow-lg hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:border-rose-400 transition transform active:scale-90"
+            title="Próxima oportunidade (Passar)"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+          <!-- Super Match (Estrela Azul) -->
+          <button 
+            onclick="actionSuperMatch()" 
+            class="w-12 h-12 rounded-full bg-white dark:bg-slate-800 text-sky-500 border-2 border-sky-400/80 flex items-center justify-center text-lg shadow-lg hover:bg-sky-50 dark:hover:bg-sky-400/10 hover:border-sky-300 transition transform active:scale-90"
+            title="Super Match (Aviso de alta prioridade ao orientador)"
+          >
+            <i class="fa-solid fa-star"></i>
+          </button>
+
+          <!-- Match / Candidatar-se (Coração Verde com Pulsação) -->
+          <button 
+            onclick="actionMatch()" 
+            class="w-14 h-14 rounded-full bg-white dark:bg-slate-800 text-emerald-500 border-2 border-emerald-500 flex items-center justify-center text-xl shadow-lg hover:bg-emerald-50 dark:hover:bg-emerald-400/10 hover:border-emerald-400 transition transform active:scale-90 pulse-subtle"
+            title="Dar Match na Pesquisa"
+          >
+            <i class="fa-solid fa-heart"></i>
+          </button>
+
+          <!-- Salvar no Diário de Bordo -->
+          <button 
+            onclick="toggleNotification('Oportunidade salva no seu Diário de Bordo!')" 
+            class="w-11 h-11 rounded-2xl bg-white dark:bg-slate-800 text-purple-500 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-sm shadow-sm hover:bg-slate-50 dark:hover:bg-slate-750 transition active:scale-90"
+            title="Salvar no Diário"
+          >
+            <i class="fa-regular fa-bookmark"></i>
+          </button>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- ======================================================== -->
+    <!-- COLUNA DIREITA (DESKTOP): EDITAL & CHECKLIST INTEGRADOS  -->
+    <!-- ======================================================== -->
+    <aside class="hidden lg:flex lg:col-span-4 flex-col gap-4 sticky top-20">
+      
+      <!-- Card com Edital Descomplicado Integrado -->
+      <div class="p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800/90 shadow-sm flex flex-col gap-4">
+        
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xs font-bold">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+              Edital em Linguagem Simples
+            </h3>
+          </div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800">
+            Inscrições Abertas
+          </span>
+        </div>
+
+        <!-- Ficha Rápida dos 4 Pilares -->
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
+            <span class="text-slate-500 dark:text-slate-400 text-[10px] block font-medium">Bolsa / Renda</span>
+            <strong class="text-emerald-600 dark:text-emerald-400 font-bold text-xs">R$ 300 a R$ 700</strong>
+          </div>
+          <div class="bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
+            <span class="text-slate-500 dark:text-slate-400 text-[10px] block font-medium">Dedicação</span>
+            <strong class="text-slate-800 dark:text-slate-200 font-bold text-xs">8h a 12h / semana</strong>
+          </div>
+          <div class="bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
+            <span class="text-slate-500 dark:text-slate-400 text-[10px] block font-medium">Período</span>
+            <strong class="text-slate-800 dark:text-slate-200 font-bold text-xs">12 meses (Ciclo 26/27)</strong>
+          </div>
+          <div class="bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
+            <span class="text-slate-500 dark:text-slate-400 text-[10px] block font-medium">Modalidade</span>
+            <strong class="text-sky-600 dark:text-sky-400 font-bold text-xs">Presencial · Lab SENAI</strong>
+          </div>
+        </div>
+
+        <!-- Regras para Blindar a Bolsa (Orientador de Bolso) -->
+        <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-500/30">
+          <div class="flex items-center gap-2 mb-2">
+            <i class="fa-solid fa-shield-halved text-amber-600 dark:text-amber-400 text-xs"></i>
+            <h4 class="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider">Como não perder a bolsa</h4>
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-emerald-500 text-[10px] mt-1"></i>
+              <span><strong>Frequência Escolar:</strong> Mínimo de 80% na escola regular.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-emerald-500 text-[10px] mt-1"></i>
+              <span><strong>Diário de Bordo:</strong> 1 anotação rápida por semana no thinker.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-emerald-500 text-[10px] mt-1"></i>
+              <span><strong>Relatório Parcial:</strong> Entrega simples guiada no 6º mês.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Checklist de Inscrição Interativo (Desktop) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
+              <i class="fa-solid fa-list-check text-emerald-500"></i> Checklist de Inscrição
+            </h4>
+            <span id="desktopChecklistCounter" class="text-[10px] font-bold text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950 px-2 py-0.5 rounded-full border border-sky-200 dark:border-sky-800">
+              1/4 Pronto
+            </span>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <label class="flex items-start gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 cursor-pointer">
+              <input type="checkbox" checked onchange="syncChecklists(this, 0)" class="mt-0.5 w-4 h-4 rounded text-sky-600 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 focus:ring-0">
+              <div class="flex-1">
+                <span class="font-bold text-slate-800 dark:text-slate-200">Matrícula no Ensino Médio Público</span>
+                <span class="block text-[10px] text-slate-500">Declaração escolar do ano letivo.</span>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 cursor-pointer">
+              <input type="checkbox" onchange="syncChecklists(this, 1)" class="mt-0.5 w-4 h-4 rounded text-sky-600 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 focus:ring-0">
+              <div class="flex-1">
+                <span class="font-bold text-slate-800 dark:text-slate-200">Documento Oficial com Foto (RG/CPF)</span>
+                <span class="block text-[10px] text-slate-500">Cópia legível ou doc digital.</span>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 cursor-pointer">
+              <input type="checkbox" onchange="syncChecklists(this, 2)" class="mt-0.5 w-4 h-4 rounded text-sky-600 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 focus:ring-0">
+              <div class="flex-1">
+                <span class="font-bold text-slate-800 dark:text-slate-200">Comprovante de Residência</span>
+                <span class="block text-[10px] text-slate-500">Conta de água, energia ou declaração.</span>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 cursor-pointer">
+              <input type="checkbox" onchange="syncChecklists(this, 3)" class="mt-0.5 w-4 h-4 rounded text-sky-600 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 focus:ring-0">
+              <div class="flex-1">
+                <span class="font-bold text-slate-800 dark:text-slate-200">Currículo Lattes Básico</span>
+                <span class="block text-[10px] text-sky-600 dark:text-sky-400 font-semibold">O thinker possui gerador guiado!</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Botão Direto de Match Desktop -->
+        <button 
+          onclick="actionMatch()" 
+          class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25 active:scale-95 transition"
+        >
+          <i class="fa-solid fa-heart"></i>
+          <span>Candidatar-me a esta pesquisa</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL / SHEET EXPANDIDO (NATIVO MOBILE & TABLET)        -->
+  <!-- ======================================================== -->
+  <div 
+    id="editalSheet" 
+    class="sheet-mobile-transition fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex flex-col justify-end lg:hidden transform translate-y-full opacity-0 pointer-events-none"
+  >
+    <div class="w-full max-w-xl mx-auto h-[90vh] bg-white dark:bg-[#111827] rounded-t-[36px] border-t border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden shadow-2xl">
+      
+      <!-- Alça do Sheet e Botão Voltar -->
+      <div class="w-full pt-3 pb-2.5 px-4 bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 z-30">
+        <button onclick="closeExpandedEdital()" class="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <i class="fa-solid fa-chevron-down text-xs"></i>
+          <span>Voltar ao card</span>
+        </button>
+        <div class="w-12 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-full"></div>
+        <button onclick="shareOpportunity()" class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white p-2" title="Compartilhar">
+          <i class="fa-solid fa-share-nodes text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Conteúdo do Edital no Mobile -->
+      <div class="flex-1 overflow-y-auto custom-scroll p-4 pb-28 space-y-4">
+        
+        <!-- Header Visual do Projeto -->
+        <div class="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
+          <img 
+            src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" 
+            alt="Laboratório" 
+            class="w-full h-44 object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
+          
+          <div class="absolute bottom-3 left-3 right-3 text-white">
+            <div class="flex items-center gap-1.5 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-600 text-white uppercase tracking-wider">
+                Chamada Pública
+              </span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">
+                Bolsa Garantida
+              </span>
+            </div>
+            <h3 class="text-base font-extrabold text-white leading-tight">
+              Cursos Técnicos & Iniciação Industrial Petrobras e SENAI
+            </h3>
+            <p class="text-xs text-slate-300 font-medium">Parceria Institucional · Edital Ciclo 2026/2027</p>
+          </div>
+        </div>
+
+        <!-- Tags Oficiais -->
+        <div class="flex flex-wrap gap-1.5">
+          <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-700/40">
+            <i class="fa-solid fa-graduation-cap mr-1"></i> Ensino Médio Regular
+          </span>
+          <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700/40">
+            <i class="fa-solid fa-coins mr-1"></i> Apoio de Renda
+          </span>
+          <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+            <i class="fa-solid fa-flask-vial mr-1"></i> Pesquisa & Indústria
+          </span>
+        </div>
+
+        <!-- Bloco 1: O Que Você Precisa Saber -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800">
+          <div class="flex items-center gap-2 mb-2.5">
+            <div class="w-6 h-6 rounded-md bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-circle-info"></i>
+            </div>
+            <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">O que você precisa saber</h4>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-white dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
+              <span class="text-slate-500 dark:text-slate-400 text-[10px] block">Bolsa / Benefício</span>
+              <strong class="text-emerald-600 dark:text-emerald-400 font-bold text-xs">Auxílio Integral + Curso</strong>
+            </div>
+            <div class="bg-white dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
+              <span class="text-slate-500 dark:text-slate-400 text-[10px] block">Carga Horária</span>
+              <strong class="text-slate-900 dark:text-white font-bold text-xs">8h a 12h semanais</strong>
+            </div>
+            <div class="bg-white dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
+              <span class="text-slate-500 dark:text-slate-400 text-[10px] block">Vigência</span>
+              <strong class="text-slate-900 dark:text-white font-bold text-xs">12 meses (Ciclo 26/27)</strong>
+            </div>
+            <div class="bg-white dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
+              <span class="text-slate-500 dark:text-slate-400 text-[10px] block">Público Elegível</span>
+              <strong class="text-sky-600 dark:text-sky-300 font-bold text-xs">1º ao 3º ano Público</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloco 2: Sobre a Pesquisa -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-6 h-6 rounded-md bg-cyan-100 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-microscope"></i>
+            </div>
+            <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">Sobre a Pesquisa & Laboratórios</h4>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+            Você não precisa de experiência prévia para começar! Nesta Iniciação Científica Júnior, mentores da Petrobras e professores do SENAI ensinarão passo a passo a rotina de um pesquisador: coletar dados, entender transição energética e testar tecnologias em oficinas industriais reais.
+          </p>
+          <div class="mt-2.5 p-2 rounded-xl bg-cyan-50 dark:bg-slate-900/80 border border-cyan-200 dark:border-cyan-900/40 flex items-start gap-2">
+            <span class="text-base">💡</span>
+            <p class="text-[11px] text-cyan-800 dark:text-cyan-200">
+              <strong>Dica do Mascote Lume:</strong> Essa experiência conta pontos na seleção de estágios e dispensa horas complementares quando você ingressar na faculdade!
+            </p>
+          </div>
+        </div>
+
+        <!-- Bloco 3: Regras para Blindar a Bolsa -->
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-500/30">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-6 h-6 rounded-md bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h4 class="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider">Regras para não perder o benefício</h4>
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-emerald-500 text-[10px] mt-1"></i>
+              <span><strong>Frequência Escolar:</strong> Manter presença acima de 80% na escola regular.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-emerald-500 text-[10px] mt-1"></i>
+              <span><strong>Diário de Bordo:</strong> 1 anotação semanal no app sobre o aprendizado.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-emerald-500 text-[10px] mt-1"></i>
+              <span><strong>Relatório Parcial:</strong> Entrega no 6º mês (gerado em 1 clique).</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Bloco 4: Checklist Interativo Mobile -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded-md bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-list-check"></i>
+              </div>
+              <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">Checklist para Inscrição</h4>
+            </div>
+            <span id="mobileChecklistCounter" class="text-[11px] font-bold text-sky-700 dark:text-sky-400 bg-sky-100 dark:bg-sky-950/60 px-2 py-0.5 rounded-full border border-sky-300 dark:border-sky-800">
+              1/4 Concluído
+            </span>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <label class="flex items-start gap-2.5 p-2 rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 cursor-pointer">
+              <input type="checkbox" checked onchange="syncChecklists(this, 0)" class="mt-0.5 w-4 h-4 rounded text-sky-600 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 focus:ring-0">
+              <div class="flex-1">
+                <span class="font-semibold text-slate-800 dark:text-slate-200">Matrícula ativa no Ensino Médio Público</span>
+                <span class="block text-[10px] text-slate-500 dark:text-slate-400">Declaração da secretaria da sua escola.</span>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-2.5 p-2 rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 cursor-pointer">
+              <input type="checkbox" onchange="syncChecklists(this, 1)" class="mt-0.5 w-4 h-4 rounded text-sky-600 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 focus:ring-0">
+              <div class="flex-1">
+                <span class="font-semibold text-slate-800 dark:text-slate-200">CPF Regular e Documento com foto (RG)</span>
+                <span class="block text-[10px] text-slate-500 dark:text-slate-400">Pode ser cópia digital no celular.</span>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-2.5 p-2 rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 cursor-pointer">
+              <input type="checkbox" onchange="syncChecklists(this, 2)" class="mt-0.5 w-4 h-4 rounded text-sky-600 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 focus:ring-0">
+              <div class="flex-1">
+                <span class="font-semibold text-slate-800 dark:text-slate-200">Comprovante de residência</span>
+                <span class="block text-[10px] text-slate-500 dark:text-slate-400">Conta de água, luz ou declaração simples.</span>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-2.5 p-2 rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 cursor-pointer">
+              <input type="checkbox" onchange="syncChecklists(this, 3)" class="mt-0.5 w-4 h-4 rounded text-sky-600 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 focus:ring-0">
+              <div class="flex-1">
+                <span class="font-semibold text-slate-800 dark:text-slate-200">Currículo Lattes Básico</span>
+                <span class="block text-[10px] text-sky-600 dark:text-sky-300 font-medium">O thinker tem gerador guiado de 3 minutos!</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Barra Fixa de Ação do Detalhe Expandido -->
+      <div class="p-3 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+        <button 
+          onclick="toggleNotification('Oportunidade salva nos seus favoritos!')"
+          class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-purple-600 dark:text-purple-400 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-lg active:scale-95 transition"
+          title="Salvar no Diário"
+        >
+          <i class="fa-regular fa-bookmark"></i>
+        </button>
+
+        <button 
+          onclick="actionMatchFromSheet()"
+          class="flex-1 h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 active:scale-95 transition"
+        >
+          <i class="fa-solid fa-heart text-sm"></i>
+          <span>Tenho Interesse (Dar Match)</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL DE MATCH CIENTÍFICO + GAMIFICAÇÃO SELO +50 XP      -->
+  <!-- ======================================================== -->
+  <div id="matchModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="w-full max-w-sm bg-white dark:bg-[#111827] border border-emerald-400 dark:border-emerald-500/40 rounded-3xl p-6 text-center shadow-2xl relative overflow-hidden">
+      
+      <!-- Efeito visual de luz de fundo -->
+      <div class="absolute -top-12 -left-12 w-32 h-32 bg-emerald-500/20 rounded-full blur-2xl"></div>
+      <div class="absolute -bottom-12 -right-12 w-32 h-32 bg-sky-500/20 rounded-full blur-2xl"></div>
+
+      <!-- Ícone Animado com Meio Cérebro Tech -->
+      <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-tr from-sky-400 via-purple-500 to-pink-500 p-0.5 shadow-lg shadow-pink-500/30 mb-3 animate-bounce">
+        <div class="w-full h-full rounded-[22px] bg-white dark:bg-slate-900 flex items-center justify-center text-sky-500 text-2xl font-black">
+          <i class="fa-solid fa-heart text-emerald-500"></i>
+        </div>
+      </div>
+
+      <span class="inline-block px-3 py-1 rounded-full text-[10px] font-black bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800 uppercase tracking-wider mb-2">
+        Deu Match na Pesquisa!
+      </span>
+
+      <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight mb-1">
+        Candidatura Enviada!
+      </h3>
+      
+      <p class="text-xs text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+        O professor orientador da <strong class="text-slate-900 dark:text-white">Petrobras & SENAI</strong> recebeu seu perfil escolar e manifestação de interesse!
+      </p>
+
+      <!-- Selo Desbloqueado com Gamificação -->
+      <div class="p-3 rounded-2xl bg-amber-50 dark:bg-slate-800/80 border border-amber-200 dark:border-slate-700 mb-5 flex items-center gap-3 text-left">
+        <span class="text-3xl">🏅</span>
+        <div>
+          <strong class="text-xs text-amber-900 dark:text-amber-300 block font-bold">Selo "Primeiro Passo"</strong>
+          <span class="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">+50 XP somados à sua jornada científica!</span>
+        </div>
+      </div>
+
+      <!-- Botões de Ação -->
+      <div class="space-y-2">
+        <button 
+          onclick="closeMatchModalAndOpenChecklist()" 
+          class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs uppercase tracking-wider transition active:scale-95 shadow-md shadow-emerald-600/30"
+        >
+          Ver Checklist de Documentos
+        </button>
+        <button 
+          onclick="closeMatchModal()" 
+          class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs transition active:scale-95 border border-slate-200 dark:border-slate-700"
+        >
+          Continuar Explorando Editais
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- SISTEMA DE TOAST / FEEDBACK FLUTUANTE                    -->
+  <!-- ======================================================== -->
+  <div id="toastNotification" class="fixed top-16 sm:top-20 right-4 sm:right-6 z-50 max-w-sm bg-slate-900 dark:bg-slate-800 text-white text-xs px-4 py-3 rounded-2xl shadow-2xl border border-slate-700/80 flex items-center justify-between gap-3 transition-all duration-300 transform -translate-y-12 opacity-0 pointer-events-none">
+    <div class="flex items-center gap-2.5">
+      <div class="w-6 h-6 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs">
+        <i class="fa-solid fa-atom animate-spin" style="animation-duration: 8s;"></i>
+      </div>
+      <span id="toastMessage" class="font-medium">Notificação</span>
+    </div>
+    <button onclick="dismissToast()" class="text-slate-400 hover:text-white p-1">
+      <i class="fa-solid fa-xmark text-xs"></i>
+    </button>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- SCRIPTS FUNCIONAIS: TEMA, SWIPE, CHECKLIST E MODAIS      -->
+  <!-- ======================================================== -->
+  <script>
+    // Gerenciamento Completo de Tema Claro / Escuro
+    function applyTheme(isDark) {
+      const html = document.documentElement;
+      const themeIcon = document.getElementById('themeIcon');
+      const toggleBtn = document.getElementById('themeToggleBtn');
+
+      if (isDark) {
+        html.classList.add('dark');
+        themeIcon.classList.remove('fa-moon', 'text-slate-700');
+        themeIcon.classList.add('fa-sun', 'text-amber-300');
+        toggleBtn.setAttribute('title', 'Mudar para tema Claro');
+        localStorage.setItem('thinker_theme', 'dark');
+      } else {
+        html.classList.remove('dark');
+        themeIcon.classList.remove('fa-sun', 'text-amber-300');
+        themeIcon.classList.add('fa-moon', 'text-slate-700');
+        toggleBtn.setAttribute('title', 'Mudar para tema Escuro');
+        localStorage.setItem('thinker_theme', 'light');
+      }
+    }
+
+    function toggleTheme() {
+      const isCurrentlyDark = document.documentElement.classList.contains('dark');
+      applyTheme(!isCurrentlyDark);
+      toggleNotification(!isCurrentlyDark ? 'Tema Escuro ativado 🌙' : 'Tema Claro ativado ☀️');
+    }
+
+    // Abertura do Edital Expandido Inteligente (Mobile usa Sheet, Desktop foca na barra lateral)
+    function handleCardClick() {
+      if (window.innerWidth < 1024) {
+        openExpandedEdital();
+      } else {
+        toggleNotification('Edital e checklist detalhados disponíveis no painel à direita!');
+        const rightPanel = document.querySelector('aside.lg\\:col-span-4');
+        if (rightPanel) {
+          rightPanel.classList.add('ring-2', 'ring-sky-500');
+          setTimeout(() => rightPanel.classList.remove('ring-2', 'ring-sky-500'), 1000);
+        }
+      }
+    }
+
+    function openExpandedEdital() {
+      const sheet = document.getElementById('editalSheet');
+      sheet.classList.remove('translate-y-full', 'opacity-0', 'pointer-events-none');
+      sheet.classList.add('translate-y-0', 'opacity-100');
+    }
+
+    function closeExpandedEdital() {
+      const sheet = document.getElementById('editalSheet');
+      sheet.classList.add('translate-y-full', 'opacity-0', 'pointer-events-none');
+      sheet.classList.remove('translate-y-0', 'opacity-100');
+    }
+
+    // Interações Tinder do Card
+    function actionPass() {
+      const card = document.getElementById('cardContainer');
+      card.style.transform = 'translateX(-120px) rotate(-14deg)';
+      card.style.opacity = '0.3';
+      
+      toggleNotification('Oportunidade arquivada. Carregando próxima chamada de IC...');
+      
+      setTimeout(() => {
+        resetCardVisual();
+      }, 650);
+    }
+
+    function actionSuperMatch() {
+      const card = document.getElementById('cardContainer');
+      card.style.transform = 'translateY(-50px) scale(1.02)';
+      card.style.boxShadow = '0 0 35px rgba(56, 189, 248, 0.5)';
+      
+      toggleNotification('⭐ Super Match! Seu interesse foi enviado com prioridade máxima.');
+      
+      setTimeout(() => {
+        resetCardVisual();
+        showMatchModal();
+      }, 550);
+    }
+
+    function actionMatch() {
+      const card = document.getElementById('cardContainer');
+      card.style.transform = 'translateX(120px) rotate(14deg)';
+      card.style.opacity = '0.6';
+
+      setTimeout(() => {
+        resetCardVisual();
+        showMatchModal();
+      }, 350);
+    }
+
+    function actionMatchFromSheet() {
+      closeExpandedEdital();
+      setTimeout(() => {
+        showMatchModal();
+      }, 250);
+    }
+
+    function resetCardVisual() {
+      const card = document.getElementById('cardContainer');
+      card.style.transform = 'none';
+      card.style.opacity = '1';
+      card.style.boxShadow = '';
+    }
+
+    // Modais de Match
+    function showMatchModal() {
+      const modal = document.getElementById('matchModal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.classList.add('opacity-100');
+    }
+
+    function closeMatchModal() {
+      const modal = document.getElementById('matchModal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modal.classList.remove('opacity-100');
+    }
+
+    function closeMatchModalAndOpenChecklist() {
+      closeMatchModal();
+      if (window.innerWidth < 1024) {
+        openExpandedEdital();
+      } else {
+        const rightPanel = document.querySelector('aside.lg\\:col-span-4');
+        if (rightPanel) {
+          rightPanel.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }
+
+    // Sincronização em tempo real entre checklist do Mobile e Desktop
+    function syncChecklists(inputElement, index) {
+      const isChecked = inputElement.checked;
+      
+      const desktopInputs = document.querySelectorAll('aside.lg\\:col-span-4 input[type="checkbox"]');
+      const mobileInputs = document.querySelectorAll('#editalSheet input[type="checkbox"]');
+
+      if (desktopInputs[index]) desktopInputs[index].checked = isChecked;
+      if (mobileInputs[index]) mobileInputs[index].checked = isChecked;
+
+      updateChecklistCounters();
+    }
+
+    function updateChecklistCounters() {
+      const desktopInputs = document.querySelectorAll('aside.lg\\:col-span-4 input[type="checkbox"]');
+      const checkedCount = Array.from(desktopInputs).filter(cb => cb.checked).length;
+      const total = desktopInputs.length;
+
+      const desktopCounter = document.getElementById('desktopChecklistCounter');
+      const mobileCounter = document.getElementById('mobileChecklistCounter');
+
+      const text = `${checkedCount}/${total} Concluído`;
+      if (desktopCounter) desktopCounter.innerText = text;
+      if (mobileCounter) mobileCounter.innerText = text;
+
+      if (checkedCount === total) {
+        toggleNotification('🎉 Parabéns! Todos os 4 documentos foram checados!');
+      }
+    }
+
+    // Sistema de Notificações / Toast
+    let toastTimeout;
+    function toggleNotification(message) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.innerText = message;
+      
+      toast.classList.remove('-translate-y-12', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        dismissToast();
+      }, 3800);
+    }
+
+    function dismissToast() {
+      const toast = document.getElementById('toastNotification');
+      toast.classList.add('-translate-y-12', 'opacity-0', 'pointer-events-none');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }
+
+    function shareOpportunity() {
+      if (document.queryCommandSupported && document.queryCommandSupported('copy')) {
+        const dummy = document.createElement("input");
+        document.body.appendChild(dummy);
+        dummy.value = window.location.href;
+        dummy.select();
+        document.execCommand("copy");
+        document.body.removeChild(dummy);
+        toggleNotification('Link do edital copiado para a área de transferência!');
+      } else {
+        toggleNotification('Compartilhando edital Petrobras & SENAI com seu colega!');
+      }
+    }
+
+    // Inicialização ao carregar a página
+    window.onload = function() {
+      const savedTheme = localStorage.getItem('thinker_theme');
+      if (savedTheme === 'light') {
+        applyTheme(false);
+      } else {
+        applyTheme(true);
+      }
+      updateChecklistCounters();
+    };
+  </script>
+</body>
+</html>

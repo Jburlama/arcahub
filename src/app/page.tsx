@@ -1,69 +1,222 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Building2, GraduationCap } from "lucide-react";
+import { Brand } from "@/components/brand";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TagInput } from "@/components/tag-input";
+import { actions, useAppState } from "@/lib/store";
+import type { Role } from "@/lib/types";
+
+const selectClass =
+  "h-8 w-full rounded-lg border border-input bg-background px-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+
+function StudentForm({ onDone }: { onDone: () => void }) {
+  const { projects } = useAppState();
+  const [name, setName] = useState("");
+  const [area, setArea] = useState("");
+  const [city, setCity] = useState("");
+  const [uf, setUf] = useState("");
+  const [skills, setSkills] = useState<string[]>([]);
+  const [interests, setInterests] = useState<string[]>([]);
+  const areas = [...new Set(projects.map((p) => p.area))].sort();
+  const valid = name.trim() && area.trim() && city.trim() && uf.trim().length === 2;
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!valid) return;
+    actions.createStudent({
+      name: name.trim(),
+      area: area.trim(),
+      city: city.trim(),
+      uf: uf.trim().toUpperCase(),
+      skills,
+      interests,
+    });
+    onDone();
+  }
+
+  return (
+    <form onSubmit={submit} className="grid gap-3">
+      <div className="grid gap-1.5">
+        <Label htmlFor="st-name">Nome</Label>
+        <Input id="st-name" value={name} onChange={(e) => setName(e.target.value)} />
+      </div>
+      <div className="grid gap-1.5">
+        <Label htmlFor="st-area">Área de conhecimento</Label>
+        <Input
+          id="st-area"
+          list="areas"
+          placeholder="Ex.: Biologia"
+          value={area}
+          onChange={(e) => setArea(e.target.value)}
+        />
+        <datalist id="areas">
+          {areas.map((a) => (
+            <option key={a} value={a} />
+          ))}
+        </datalist>
+      </div>
+      <div className="grid grid-cols-[1fr_5rem] gap-2">
+        <div className="grid gap-1.5">
+          <Label htmlFor="st-city">Cidade</Label>
+          <Input id="st-city" value={city} onChange={(e) => setCity(e.target.value)} />
+        </div>
+        <div className="grid gap-1.5">
+          <Label htmlFor="st-uf">UF</Label>
+          <Input id="st-uf" maxLength={2} value={uf} onChange={(e) => setUf(e.target.value)} />
+        </div>
+      </div>
+      <div className="grid gap-1.5">
+        <Label htmlFor="st-skills">Habilidades (Enter para adicionar)</Label>
+        <TagInput id="st-skills" value={skills} onChange={setSkills} placeholder="Ex.: Python" />
+      </div>
+      <div className="grid gap-1.5">
+        <Label htmlFor="st-interests">Interesses (Enter para adicionar)</Label>
+        <TagInput
+          id="st-interests"
+          value={interests}
+          onChange={setInterests}
+          placeholder="Ex.: Ecologia"
+        />
+      </div>
+      <Button type="submit" disabled={!valid}>
+        Entrar como estudante
+      </Button>
+    </form>
+  );
+}
+
+function PublisherForm({ onDone }: { onDone: () => void }) {
+  const [name, setName] = useState("");
+  const [kind, setKind] = useState<"professor" | "empresa">("professor");
+  const [organization, setOrganization] = useState("");
+  const valid = name.trim().length > 0;
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!valid) return;
+    actions.createPublisher({
+      name: name.trim(),
+      kind,
+      organization: organization.trim() || name.trim(),
+    });
+    onDone();
+  }
+
+  return (
+    <form onSubmit={submit} className="grid gap-3">
+      <div className="grid gap-1.5">
+        <Label htmlFor="pb-name">Nome</Label>
+        <Input id="pb-name" value={name} onChange={(e) => setName(e.target.value)} />
+      </div>
+      <div className="grid gap-1.5">
+        <Label htmlFor="pb-kind">Tipo</Label>
+        <select
+          id="pb-kind"
+          className={selectClass}
+          value={kind}
+          onChange={(e) => setKind(e.target.value as "professor" | "empresa")}
+        >
+          <option value="professor">Professor</option>
+          <option value="empresa">Empresa</option>
+        </select>
+      </div>
+      <div className="grid gap-1.5">
+        <Label htmlFor="pb-org">Instituição ou empresa (opcional)</Label>
+        <Input id="pb-org" value={organization} onChange={(e) => setOrganization(e.target.value)} />
+      </div>
+      <Button type="submit" disabled={!valid}>
+        Entrar como publicador
+      </Button>
+    </form>
+  );
+}
 
 export default function Home() {
+  const router = useRouter();
+  const { students, publishers } = useAppState();
+  const myStudents = students.filter((s) => s.id.startsWith("u"));
+  const myPublishers = publishers.filter((p) => p.id.startsWith("u"));
+
+  const go = (role: Role) => router.push(role === "student" ? "/student" : "/publisher");
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-12">
+      <div className="flex flex-col items-center gap-4 text-center">
+        <div className="flex w-full items-center justify-between">
+          <Brand />
+          <ThemeToggle />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <h1 className="text-2xl font-extrabold tracking-tight">Ciência ao seu alcance</h1>
+        <p className="text-muted-foreground">
+          Conectamos estudantes a projetos de iniciativa científica. Crie um perfil para começar.
+        </p>
+      </div>
+
+      <Card className="rounded-3xl">
+        <CardContent>
+          <Tabs defaultValue="student">
+            <TabsList className="mb-4 h-10 w-full rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900/80">
+              <TabsTrigger value="student">
+                <GraduationCap /> Estudante
+              </TabsTrigger>
+              <TabsTrigger value="publisher">
+                <Building2 /> Publicador
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="student">
+              <StudentForm onDone={() => go("student")} />
+            </TabsContent>
+            <TabsContent value="publisher">
+              <PublisherForm onDone={() => go("publisher")} />
+            </TabsContent>
+          </Tabs>
+        </CardContent>
+      </Card>
+
+      {(myStudents.length > 0 || myPublishers.length > 0) && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Seus perfis</CardTitle>
+            <CardDescription>Volte para um perfil que você já criou.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-2">
+            {myStudents.map((s) => (
+              <Button
+                key={s.id}
+                variant="outline"
+                className="justify-start"
+                onClick={() => {
+                  actions.login("student", s.id);
+                  go("student");
+                }}
+              >
+                <GraduationCap /> {s.name} · estudante
+              </Button>
+            ))}
+            {myPublishers.map((p) => (
+              <Button
+                key={p.id}
+                variant="outline"
+                className="justify-start"
+                onClick={() => {
+                  actions.login("publisher", p.id);
+                  go("publisher");
+                }}
+              >
+                <Building2 /> {p.name} · publicador
+              </Button>
+            ))}
+          </CardContent>
+        </Card>
+      )}
+    </main>
   );
 }
